@@ -15,20 +15,20 @@ body{background:#19465d}.map-bg{position:fixed;inset:0;width:100%;height:100%;po
 <section id="practice" class="card" hidden>
 <table class="hint"><caption>Підказка</caption><thead><tr><th scope="col">Хто або що?</th><th scope="col">На початок питання</th></tr></thead><tbody><tr class="row-am"><td><span class="pair"><span lang="en">I</span> <small>я</small></span></td><td><mark class="be" lang="en">am</mark></td></tr><tr class="row-is"><td><span class="pair"><span lang="en">he</span> <small>він</small></span> <span class="pair"><span lang="en">she</span> <small>вона</small></span> <span class="pair"><span lang="en">it</span> <small>воно</small></span></td><td><mark class="be" lang="en">is</mark></td></tr><tr class="row-are"><td><span class="pair"><span lang="en">you</span> <small>ти / ви</small></span> <span class="pair"><span lang="en">we</span> <small>ми</small></span> <span class="pair"><span lang="en">they</span> <small>вони</small></span></td><td><mark class="be" lang="en">are</mark></td></tr></tbody></table>
 <div id="game" hidden><progress id="progress" value="0" max="7" aria-label="Виконані завдання"></progress>
-<div id="sentence" class="compare" tabindex="-1" role="group" aria-label="Запитання"></div><div class="choices" lang="en" id="choices"></div><p id="feedback" role="status"></p><button id="next" hidden>Далі →</button></div>
+<div id="sentence" class="compare aligned" tabindex="-1" role="group" aria-label="Запитання"></div><div class="choices" lang="en" id="choices"></div><p id="feedback" role="status"></p><button id="next" hidden>Далі →</button></div>
 <div id="end" hidden><h2 tabindex="-1" id="done">🏆 Усі раунди пройдено!</h2><p>Ти склав усі 7 запитань. Зіграємо ще раз?</p><button id="again">Зіграти ще раз</button> <button id="review">Глянути приклади</button></div></section></main>
 <script>
 const bank=[
-['I', 'am', 'home', 'Я вдома?'],
-['She', 'is', 'brave', 'Вона смілива?'],
-['They', 'are', 'on the Moon', 'Вони на Місяці?'],
-['He', 'is', 'a pilot', 'Він пілот?'],
-['We', 'are', 'friends', 'Ми друзі?'],
-['It', 'is', 'a cat', 'Це кіт?'],
-['You', 'are', 'ready', 'Ти готовий? / Ти готова?'],
-['I', 'am', 'happy', 'Я щасливий?'],
-['We', 'are', 'in space', 'Ми в космосі?'],
-['She', 'is', 'at school', 'Вона в школі?']
+['I','am','home',['Є','я','вдома?']],
+['She','is','brave',['Є','вона','смілива?']],
+['They','are','on the Moon',['Є','вони','на Місяці?']],
+['He','is','a pilot',['Є','він','пілот?']],
+['We','are','friends',['Є','ми','друзі?']],
+['It','is','a cat',['Є','це','кіт?']],
+['You','are','ready',['Є','ти','готовий? / готова?']],
+['I','am','happy',['Є','я','щасливий?']],
+['We','are','in space',['Є','ми','в космосі?']],
+['She','is','at school',['Є','вона','в школі?']]
 ];const q=id=>document.getElementById(id);let round=[],i=0;
 function start(random){const extra=[7,9,8];round=bank.slice(0,7).map((a,j)=>random&&j<3&&Math.random()<.5?bank[extra[j]]:a);if(random)for(let j=round.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[round[j],round[k]]=[round[k],round[j]]}i=0;q('lesson').hidden=q('end').hidden=true;q('practice').hidden=false;q('game').hidden=false;show()}
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;document.querySelector('.confetti')?.remove();const layer=document.createElement('div');layer.className='confetti';layer.setAttribute('aria-hidden','true');document.body.append(layer);const colors=['#ffe292','#a2edc1','#ff9ab3','#8bdcff','#e1c4ff'];const height=window.innerHeight;for(let i=0;i<85;i++){const p=document.createElement('i');p.style.left=(i/84*100)+'%';p.style.top='-12px';p.style.background=colors[i%colors.length];p.style.borderRadius=i%3===0?'50%':'2px';layer.append(p);const drift=(Math.random()-.5)*150,spin=(Math.random()-.5)*900,duration=850+Math.random()*420;p.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+drift*.7+'px,'+height*.73+'px) rotate('+spin*.7+'deg)',opacity:1,offset:.73},{transform:'translate('+drift+'px,'+(height+20)+'px) rotate('+spin+'deg)',opacity:0}],{duration,delay:Math.random()*180,easing:'ease-in',fill:'both'})}setTimeout(()=>layer.remove(),1500)}
@@ -39,16 +39,34 @@ const example=(who,verb,tail,ua)=>`<div class="compare"><p lang="en">${who} ${ma
 function show(){
   const [who,verb,tail,ua]=round[i];
   q('progress').value=i;
-  const prompt=document.createElement('p');
-  prompt.textContent=ua;
-  const english=document.createElement('p');
-  english.lang='en';
   const blank=document.createElement('span');
   blank.className='blank';
-  blank.textContent=' ';
+  blank.textContent=' ';
   blank.setAttribute('aria-label','missing word');
-  english.append(blank,` ${questionSubject(who)} ${tail}?`);
-  q('sentence').replaceChildren(prompt,english);
+  const tailParts=tail.trim().split(/\s+/);
+  const enTail=tailParts.map((part,index)=>index===tailParts.length-1?part+'?':part);
+  const cols=Math.max(ua.length,2+enTail.length);
+  const row=(lang,nodes)=>{
+    const line=document.createElement('div');
+    line.className='word-row';
+    line.lang=lang;
+    nodes.forEach((node,index)=>{
+      const cell=document.createElement('span');
+      cell.append(node);
+      const remaining=cols-index;
+      if(index===nodes.length-1&&remaining>1)cell.style.gridColumn='span '+remaining;
+      line.append(cell);
+    });
+    return line;
+  };
+  const ukBe=document.createElement('mark');
+  ukBe.className='be';
+  ukBe.textContent=ua[0];
+  q('sentence').style.setProperty('--word-cols',cols);
+  q('sentence').replaceChildren(
+    row('uk',[ukBe,...ua.slice(1)]),
+    row('en',[blank,questionSubject(who),...enTail])
+  );
   q('feedback').textContent='';
   q('next').hidden=true;
   q('choices').replaceChildren();
