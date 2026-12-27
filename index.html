@@ -21,14 +21,14 @@ body{background:#19465d}.map-bg{position:fixed;inset:0;width:100%;height:100%;po
 const bank=[
 ['I','am','home',['Є','я','вдома?']],
 ['She','is','brave',['Є','вона','смілива?']],
-['They','are','on the Moon',['Є','вони','на Місяці?']],
-['He','is','a pilot',['Є','він','пілот?']],
+['They','are','on the Moon',['Є','вони','на','Місяці?']],
+['He','is','a pilot',['Є','він',null,'пілот?']],
 ['We','are','friends',['Є','ми','друзі?']],
-['It','is','a cat',['Є','це','кіт?']],
+['It','is','a cat',['Є','це',null,'кіт?']],
 ['You','are','ready',['Є','ти','готовий? / готова?']],
 ['I','am','happy',['Є','я','щасливий?']],
-['We','are','in space',['Є','ми','в космосі?']],
-['She','is','at school',['Є','вона','в школі?']]
+['We','are','in space',['Є','ми','в','космосі?']],
+['She','is','at school',['Є','вона','в','школі?']]
 ];const q=id=>document.getElementById(id);let round=[],i=0;
 function start(random){const extra=[7,9,8];round=bank.slice(0,7).map((a,j)=>random&&j<3&&Math.random()<.5?bank[extra[j]]:a);if(random)for(let j=round.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[round[j],round[k]]=[round[k],round[j]]}i=0;q('lesson').hidden=q('end').hidden=true;q('practice').hidden=false;q('game').hidden=false;show()}
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;document.querySelector('.confetti')?.remove();const layer=document.createElement('div');layer.className='confetti';layer.setAttribute('aria-hidden','true');document.body.append(layer);const colors=['#ffe292','#a2edc1','#ff9ab3','#8bdcff','#e1c4ff'];const height=window.innerHeight;for(let i=0;i<85;i++){const p=document.createElement('i');p.style.left=(i/84*100)+'%';p.style.top='-12px';p.style.background=colors[i%colors.length];p.style.borderRadius=i%3===0?'50%':'2px';layer.append(p);const drift=(Math.random()-.5)*150,spin=(Math.random()-.5)*900,duration=850+Math.random()*420;p.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+drift*.7+'px,'+height*.73+'px) rotate('+spin*.7+'deg)',opacity:1,offset:.73},{transform:'translate('+drift+'px,'+(height+20)+'px) rotate('+spin+'deg)',opacity:0}],{duration,delay:Math.random()*180,easing:'ease-in',fill:'both'})}setTimeout(()=>layer.remove(),1500)}
@@ -52,7 +52,8 @@ function show(){
     line.lang=lang;
     nodes.forEach((node,index)=>{
       const cell=document.createElement('span');
-      cell.append(node);
+      if(node===null){cell.className='empty';cell.setAttribute('aria-hidden','true')}
+      else cell.append(node);
       const remaining=cols-index;
       if(index===nodes.length-1&&remaining>1)cell.style.gridColumn='span '+remaining;
       line.append(cell);
