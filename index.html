@@ -28,9 +28,24 @@ const bank=[
 ['You','are','ready',['Є','ти','готовий? / готова?']],
 ['I','am','happy',['Є','я','щасливий?']],
 ['We','are','in space',['Є','ми','в','космосі?']],
-['She','is','at school',['Є','вона','в','школі?']]
+['She','is','at school',['Є','вона','в','школі?']],
+['He','is','hungry',['Є','він','голодний?']],
+['It','is','small',['Є','воно','маленьке?']],
+['We','are','at home',['Є','ми','вдома?']],
+['They','are','at the park',['Є','вони','в','парку?']],
+['You','are','a pilot',['Є','ти',null,'пілот?']],
+['We','are','ready',['Є','ми','готові?']],
+['They','are','happy',['Є','вони','щасливі?']],
+['I','am','tired',['Є','я','втомлений?']],
+['He','is','at home',['Є','він','вдома?']],
+['She','is','hungry',['Є','вона','голодна?']],
+['We','are','at school',['Є','ми','в','школі?']],
+['It','is','on the table',['Є','воно','на','столі?']],
+['I','am','a student',['Є','я',null,'студент?']],
+['You','are','my friend',['Є','ти','мій','друг?']],
+['She','is','a doctor',['Є','вона',null,'лікарка?']]
 ];const q=id=>document.getElementById(id);let round=[],i=0;
-function start(random){const extra=[7,9,8];round=bank.slice(0,7).map((a,j)=>random&&j<3&&Math.random()<.5?bank[extra[j]]:a);if(random)for(let j=round.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[round[j],round[k]]=[round[k],round[j]]}i=0;q('lesson').hidden=q('end').hidden=true;q('practice').hidden=false;q('game').hidden=false;show()}
+function start(random){round=bank.slice();if(random)for(let j=round.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[round[j],round[k]]=[round[k],round[j]]}round=round.slice(0,7);i=0;q('lesson').hidden=q('end').hidden=true;q('practice').hidden=false;q('game').hidden=false;show()}
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;document.querySelector('.confetti')?.remove();const layer=document.createElement('div');layer.className='confetti';layer.setAttribute('aria-hidden','true');document.body.append(layer);const colors=['#ffe292','#a2edc1','#ff9ab3','#8bdcff','#e1c4ff'];const height=window.innerHeight;for(let i=0;i<85;i++){const p=document.createElement('i');p.style.left=(i/84*100)+'%';p.style.top='-12px';p.style.background=colors[i%colors.length];p.style.borderRadius=i%3===0?'50%':'2px';layer.append(p);const drift=(Math.random()-.5)*150,spin=(Math.random()-.5)*900,duration=850+Math.random()*420;p.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+drift*.7+'px,'+height*.73+'px) rotate('+spin*.7+'deg)',opacity:1,offset:.73},{transform:'translate('+drift+'px,'+(height+20)+'px) rotate('+spin+'deg)',opacity:0}],{duration,delay:Math.random()*180,easing:'ease-in',fill:'both'})}setTimeout(()=>layer.remove(),1500)}
 const questionSubject=who=>who==='I'?who:who.toLowerCase();
 const capital=word=>word[0].toUpperCase()+word.slice(1);
