@@ -96,12 +96,28 @@ const tasks = [
   ['Are you hungry?', 'No, I am not.', ['No, I am not.','No, you are not.','No, I is not.'], 'Говори про себе: I am not.'],
   ['Am I next?', 'No, you are not.', ['No, I am not.','No, you is not.','No, you are not.'], 'Друг каже I про себе. Ти говориш до нього: you are not.'],
   ['Are you at home?', 'Yes, we are.', ['Yes, we is.','Yes, I am.','Yes, we are.'], 'Відповідаєш за вас обох: we are.'],
-  ['Is Max your brother?', 'No, he is not.', ['No, he is not.','No, he are not.','Yes, he is.'], 'Для Max вживаємо he, а для «ні» — is not.']
+  ['Is Max your brother?', 'No, he is not.', ['No, he is not.','No, he are not.','Yes, he is.'], 'Для Max вживаємо he, а для «ні» — is not.'],
+  ["Is he in the park?", "Yes, he is.", ["Yes, he are.", "No, he is not.", "Yes, he is."], "Після he ставимо is."],
+  ["Are they at school?", "No, they are not.", ["No, they are not.", "No, they is not.", "Yes, they are."], "Після they ставимо are. Для «ні» додаємо not."],
+  ["Is it on the table?", "No, it is not.", ["Yes, it is.", "No, it is not.", "No, it are not."], "Після it ставимо is. Для «ні» додаємо not."],
+  ["Are you tired?", "Yes, I am.", ["Yes, you are.", "No, I am not.", "Yes, I am."], "Ти говориш про себе: I am."],
+  ["Am I first?", "Yes, you are.", ["Yes, you are.", "Yes, I am.", "Yes, you is."], "Друг каже I. Ти відповідаєш йому: you are."],
+  ["Are you in class?", "No, we are not.", ["No, I am not.", "No, we are not.", "Yes, we are."], "Відповідаєш за всіх: we are not."],
+  ["Is Mia your friend?", "Yes, she is.", ["Yes, she are.", "No, she is not.", "Yes, she is."], "Заміни Mia на she. Після she ставимо is."],
+  ["Are we loud?", "Yes, you are.", ["Yes, you are.", "Yes, we are.", "Yes, you am."], "Група каже we про себе. Ти відповідаєш їм: you are."]
 ];
 const translations = [
   ['вона', 'в', 'школі?'], ['вони', 'друзі?'], ['', 'холодно?'],
   ['ти', 'готовий / готова?'], ['ти', 'голодний / голодна?'],
-  ['я', 'наступний?'], ['ви', 'вдома?'], ['Макс', 'твій', 'брат?']
+  ['я', 'наступний?'], ['ви', 'вдома?'], ['Макс', 'твій', 'брат?'],
+  ["він", "у", "", "парку?"],
+  ["вони", "в", "школі?"],
+  ["воно", "на", "", "столі?"],
+  ["ти", "втомлений / втомлена?"],
+  ["я", "перший?"],
+  ["ви", "на", "уроці?"],
+  ["Мія", "твоя", "подруга?"],
+  ["ми", "гучні?"]
 ];
 const practiceAnswers = [
   ['Так,', 'вона', be('є'), 'в', 'школі.'],
@@ -111,7 +127,15 @@ const practiceAnswers = [
   ['Ні,', 'я', be('не є'), 'голодний / голодна.'],
   ['Ні,', 'ти', be('не є'), 'наступний.'],
   ['Так,', 'ми', be('є'), 'вдома.'],
-  ['Ні,', 'він', be('не є'), 'моїм братом.']
+  ['Ні,', 'він', be('не є'), 'моїм братом.'],
+  ["Так,", "він", be("є"), "у", "парку."],
+  ["Ні,", "вони", be("не є"), "в", "школі."],
+  ["Ні,", "воно", be("не є"), "на", "столі."],
+  ["Так,", "я", be("є"), "втомлений / втомлена."],
+  ["Так,", "ти", be("є"), "перший."],
+  ["Ні,", "ми", be("не є"), "на", "уроці."],
+  ["Так,", "вона", be("є"), "моєю подругою."],
+  ["Так,", "ви", be("є"), "гучні."]
 ];
 const blank = '<span class="blank" aria-label="Пропуск">___</span>';
 function showPracticeAnswer(full, reveal) {
